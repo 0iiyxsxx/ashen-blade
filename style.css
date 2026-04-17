@@ -1,0 +1,119 @@
+/* ============================================================
+   ASHEN BLADE — style.css
+   Canvas-based game: minimal DOM styling
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Press Start 2P', monospace;
+}
+
+/* ─── Game Wrapper ─────────────────────────────── */
+#game-wrapper {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  box-shadow: 0 0 60px rgba(180, 80, 0, 0.4),
+              0 0 120px rgba(100, 30, 0, 0.2);
+  border: 1px solid #333;
+}
+
+#gameCanvas {
+  display: block;
+  width: 800px;
+  height: 600px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+}
+
+/* ─── Loading Screen ───────────────────────────── */
+#loading-screen {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  transition: opacity 0.6s ease;
+  z-index: 10;
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 28px;
+  color: #c87941;
+  text-shadow: 0 0 20px rgba(200, 120, 60, 0.8),
+               0 0 40px rgba(200, 80, 20, 0.4);
+  letter-spacing: 4px;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.loading-bar-wrap {
+  width: 300px;
+  height: 8px;
+  background: #111;
+  border: 1px solid #444;
+}
+
+.loading-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #8b3a00, #e07030, #c87941);
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+.loading-sub {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+/* ─── Animations ───────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 20px rgba(200, 120, 60, 0.8), 0 0 40px rgba(200, 80, 20, 0.4); }
+  50%       { text-shadow: 0 0 30px rgba(200, 150, 80, 1.0), 0 0 60px rgba(200, 100, 30, 0.6); }
+}
+
+/* ─── Responsive Scaling ───────────────────────── */
+@media (max-width: 840px) {
+  #game-wrapper {
+    width: 100vw;
+    height: calc(100vw * 0.75);
+  }
+  #gameCanvas {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-height: 620px) {
+  #game-wrapper {
+    height: 100vh;
+    width: calc(100vh * (4/3));
+  }
+  #gameCanvas {
+    width: 100%;
+    height: 100%;
+  }
+}

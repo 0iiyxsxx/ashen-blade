@@ -1,0 +1,477 @@
+{
+  "player": {
+    "hp": 100,
+    "speed": 130,
+    "attackDamage": 25,
+    "attackCooldown": 450,
+    "attackRange": 52
+  },
+
+  "enemies": {
+    "guard": {
+      "hp": 40, "speed": 55, "damage": 8, "attackRate": 1400,
+      "aggroRange": 180, "xp": 10, "color": "#888", "type": "guard",
+      "label": { "en": "City Guard", "ar": "حارس المدينة" }
+    },
+    "goblin": {
+      "hp": 30, "speed": 75, "damage": 6, "attackRate": 1200,
+      "aggroRange": 160, "xp": 8, "color": "#4a7c59", "type": "goblin",
+      "label": { "en": "Goblin", "ar": "غوبلن" }
+    },
+    "swamp_beast": {
+      "hp": 55, "speed": 45, "damage": 12, "attackRate": 1600,
+      "aggroRange": 140, "xp": 15, "color": "#3d5a3e", "type": "swamp_beast",
+      "label": { "en": "Swamp Beast", "ar": "وحش المستنقع" }
+    },
+    "elf_warrior": {
+      "hp": 60, "speed": 90, "damage": 14, "attackRate": 1100,
+      "aggroRange": 200, "xp": 20, "color": "#8bc34a", "type": "elf_warrior",
+      "label": { "en": "Elf Warrior", "ar": "محارب الجن" }
+    },
+    "ruin_wraith": {
+      "hp": 70, "speed": 60, "damage": 16, "attackRate": 1300,
+      "aggroRange": 220, "xp": 25, "color": "#9b59b6", "type": "ruin_wraith",
+      "label": { "en": "Ruin Wraith", "ar": "شبح الأطلال" }
+    },
+    "lava_golem": {
+      "hp": 100, "speed": 35, "damage": 22, "attackRate": 1800,
+      "aggroRange": 160, "xp": 35, "color": "#e74c3c", "type": "lava_golem",
+      "label": { "en": "Lava Golem", "ar": "عملاق الحمم" }
+    },
+    "shade": {
+      "hp": 80, "speed": 80, "damage": 18, "attackRate": 1200,
+      "aggroRange": 250, "xp": 30, "color": "#1a1a2e", "type": "shade",
+      "label": { "en": "Shadow Shade", "ar": "ظل الظلام" }
+    },
+    "boss": {
+      "hp": 400, "speed": 65, "damage": 28, "attackRate": 900,
+      "aggroRange": 600, "xp": 500, "color": "#800000", "type": "boss",
+      "label": { "en": "Aldric the Undying", "ar": "ألدريك الخالد" }
+    }
+  },
+
+  "stages": [
+    {
+      "id": 0,
+      "biome": "city",
+      "name": { "en": "Stage I — The City of Vaelthorn", "ar": "المرحلة الأولى — مدينة فيلثورن" },
+      "enemies": ["guard", "goblin"],
+      "enemyCount": 5,
+      "ambientColor": "#1a1a2e",
+      "memoryFragment": false,
+      "bossStage": false,
+      "entryDialogue": "stage0_entry",
+      "exitDialogue": "stage0_exit"
+    },
+    {
+      "id": 1,
+      "biome": "forest",
+      "name": { "en": "Stage II — The Ashwood Forest", "ar": "المرحلة الثانية — غابة الرماد" },
+      "enemies": ["goblin", "guard"],
+      "enemyCount": 7,
+      "ambientColor": "#0a1a0a",
+      "memoryFragment": true,
+      "memoryKey": "memory1",
+      "bossStage": false,
+      "entryDialogue": "stage1_entry",
+      "exitDialogue": "stage1_exit"
+    },
+    {
+      "id": 2,
+      "biome": "swamp",
+      "name": { "en": "Stage III — The Shrouded Swamp", "ar": "المرحلة الثالثة — المستنقع المعتم" },
+      "enemies": ["swamp_beast", "goblin"],
+      "enemyCount": 8,
+      "ambientColor": "#0a150a",
+      "memoryFragment": true,
+      "memoryKey": "memory2",
+      "bossStage": false,
+      "entryDialogue": "stage2_entry",
+      "exitDialogue": "stage2_exit"
+    },
+    {
+      "id": 3,
+      "biome": "elf",
+      "name": { "en": "Elf World — Sylvara", "ar": "عالم الجن — سيلفارا" },
+      "enemies": ["elf_warrior"],
+      "enemyCount": 6,
+      "ambientColor": "#0f0f30",
+      "memoryFragment": true,
+      "memoryKey": "memory3",
+      "bossStage": false,
+      "entryDialogue": "elf_entry",
+      "exitDialogue": "elf_exit",
+      "specialReward": true
+    },
+    {
+      "id": 4,
+      "biome": "ruins",
+      "name": { "en": "Stage IV — The Sunken Ruins", "ar": "المرحلة الرابعة — الأطلال الغارقة" },
+      "enemies": ["ruin_wraith", "shade"],
+      "enemyCount": 9,
+      "ambientColor": "#1a1208",
+      "memoryFragment": true,
+      "memoryKey": "memory4",
+      "bossStage": false,
+      "entryDialogue": "stage4_entry",
+      "exitDialogue": "stage4_exit"
+    },
+    {
+      "id": 5,
+      "biome": "volcanic",
+      "name": { "en": "Stage V — The Volcanic Reaches", "ar": "المرحلة الخامسة — أراضي البراكين" },
+      "enemies": ["lava_golem", "ruin_wraith"],
+      "enemyCount": 10,
+      "ambientColor": "#1a0800",
+      "memoryFragment": true,
+      "memoryKey": "memory5",
+      "bossStage": false,
+      "entryDialogue": "stage5_entry",
+      "exitDialogue": "stage5_exit"
+    },
+    {
+      "id": 6,
+      "biome": "dark",
+      "name": { "en": "Stage VI — The Dark Sanctum", "ar": "المرحلة السادسة — المعبد المظلم" },
+      "enemies": ["shade", "boss"],
+      "enemyCount": 4,
+      "ambientColor": "#000005",
+      "memoryFragment": true,
+      "memoryKey": "memory6",
+      "bossStage": true,
+      "entryDialogue": "final_entry",
+      "exitDialogue": null
+    }
+  ],
+
+  "dialogue": {
+    "stage0_entry": {
+      "en": [
+        { "speaker": "???", "text": "..Where am I? My head... I can't remember anything. Not my name. Not my past. Just this blade in my hand, cold and familiar." },
+        { "speaker": "Villager", "text": "Oh gods — a knight! Are you alright? You collapsed near the city gates. We almost didn't recognize the armor..." },
+        { "speaker": "???", "text": "Recognize it? Do you know me?" },
+        { "speaker": "Villager", "text": "I— no. No, I must be mistaken. Rest. The city's in trouble. Strange creatures have been attacking from the east. If you're truly a knight, perhaps you can help." },
+        { "speaker": "???", "text": "...I'll do what I can. It feels right — fighting. Like it's all I know." }
+      ],
+      "ar": [
+        { "speaker": "???", "text": "...أين أنا؟ رأسي... لا أتذكر شيئاً. لا اسمي. لا ماضيّ. فقط هذه السيف في يدي، بارد ومألوف." },
+        { "speaker": "قروي", "text": "يا إلهي — فارس! هل أنت بخير؟ سقطت قرب بوابات المدينة. كدنا لم نتعرف على الدرع..." },
+        { "speaker": "???", "text": "تتعرف عليه؟ هل تعرفني؟" },
+        { "speaker": "قروي", "text": "أنا— لا. لا، لا بد أنني أخطأت. استرح. المدينة في خطر. مخلوقات غريبة تهاجم من الشرق. إذا كنت فارساً حقاً، ربما تستطيع المساعدة." },
+        { "speaker": "???", "text": "...سأفعل ما أستطيع. يبدو صحيحاً — القتال. كأنه كل ما أعرفه." }
+      ]
+    },
+    "stage0_exit": {
+      "en": [
+        { "speaker": "Old Woman", "text": "You... fight like someone I hoped never to see again. The way you hold that sword..." },
+        { "speaker": "Old Woman", "text": "No. Forgive me. These old eyes see ghosts everywhere. Go east, through the Ashwood. Find answers if you must." },
+        { "speaker": "Knight", "text": "What do you mean? Who do I remind you of?" },
+        { "speaker": "Old Woman", "text": "A man who believed he was saving us. That's the most dangerous kind of monster, boy. Now go. And... be careful what you remember." }
+      ],
+      "ar": [
+        { "speaker": "عجوز", "text": "أنت... تقاتل مثل شخص كنت آمل ألا أراه مرة أخرى. الطريقة التي تمسك بها السيف..." },
+        { "speaker": "عجوز", "text": "لا. سامحني. هذه العيون العجوزة ترى الأشباح في كل مكان. اذهب شرقاً، عبر الغابة. ابحث عن إجابات إذا أردت ذلك." },
+        { "speaker": "فارس", "text": "ماذا تعنين؟ من تذكّرك بي؟" },
+        { "speaker": "عجوز", "text": "رجل اعتقد أنه يُنقذنا. هذا أخطر نوع من الوحوش يا ولدي. اذهب الآن. وكن... حذراً مما ستتذكره." }
+      ]
+    },
+    "stage1_entry": {
+      "en": [
+        { "speaker": "Traveler", "text": "You shouldn't be here, stranger. This forest has been dead since... since HE passed through it." },
+        { "speaker": "Knight", "text": "Since who passed through it?" },
+        { "speaker": "Traveler", "text": "The Ashen Blade. A knight in blue armor. He marched through here three years ago with an army and... the trees never grew back. The animals never returned." },
+        { "speaker": "Knight", "text": "Blue armor..." },
+        { "speaker": "Traveler", "text": "You look pale. Are you alright? You didn't— you didn't know him, did you?" }
+      ],
+      "ar": [
+        { "speaker": "مسافر", "text": "لا ينبغي أن تكون هنا، يا غريب. هذه الغابة ماتت منذ... منذ أن مرّ هو من هنا." },
+        { "speaker": "فارس", "text": "من مرّ من هنا؟" },
+        { "speaker": "مسافر", "text": "سيف الرماد. فارس في درع أزرق. مرّ من هنا قبل ثلاث سنوات مع جيش و... لم تعد الأشجار تنمو. لم تعد الحيوانات تعود." },
+        { "speaker": "فارس", "text": "درع أزرق..." },
+        { "speaker": "مسافر", "text": "تبدو شاحباً. هل أنت بخير؟ أنت لم— لم تكن تعرفه، أليس كذلك؟" }
+      ]
+    },
+    "stage1_exit": {
+      "en": [
+        { "speaker": "MEMORY", "text": "[ A vision tears through your mind like shattered glass — ]" },
+        { "speaker": "MEMORY", "text": "You are standing in this very forest. But it is alive. Green and full of song. And you are laughing." },
+        { "speaker": "MEMORY", "text": "A woman's voice: 'Kael, put down the sword for one afternoon! You're impossible!' She throws leaves at you. You're both laughing." },
+        { "speaker": "MEMORY", "text": "Her name is Sera. And you loved her more than the sky loves the sun." },
+        { "speaker": "MEMORY", "text": "[ The vision shatters. The forest is dead again. Your name is Kael. ]" }
+      ],
+      "ar": [
+        { "speaker": "ذكرى", "text": "[ رؤية تخترق عقلك كالزجاج المتكسر — ]" },
+        { "speaker": "ذكرى", "text": "أنت تقف في هذه الغابة بالذات. لكنها حية. خضراء ومليئة بالأغاني. وأنت تضحك." },
+        { "speaker": "ذكرى", "text": "صوت امرأة: 'كايل، ضع السيف لبعد ظهيرة واحدة! أنت مستحيل!' ترمي أوراق الشجر عليك. كلاكما يضحك." },
+        { "speaker": "ذكرى", "text": "اسمها سيرا. وقد أحببتها أكثر مما يحب السماء الشمس." },
+        { "speaker": "ذكرى", "text": "[ تتحطم الرؤية. الغابة ميتة مرة أخرى. اسمك كايل. ]" }
+      ]
+    },
+    "stage2_entry": {
+      "en": [
+        { "speaker": "Refugee", "text": "STAY BACK! Don't— don't come any closer!" },
+        { "speaker": "Knight", "text": "I won't hurt you. I just need to pass through—" },
+        { "speaker": "Refugee", "text": "Blue armor. It's blue armor. EVERYONE RUN! THE ASHEN BLADE IS HERE! HE'S COME BACK!" },
+        { "speaker": "Knight", "text": "Wait— what are you—" },
+        { "speaker": "Refugee", "text": "Murderer! My children— my village— YOU BURNED IT ALL! How dare you show your face here! HOW DARE YOU!" },
+        { "speaker": "Knight", "text": "I... don't remember. I swear I don't remember any of it." },
+        { "speaker": "Refugee", "text": "...Then you're either lying, or you're cursed. Either way, you're damned." }
+      ],
+      "ar": [
+        { "speaker": "لاجئ", "text": "ابتعد! لا— لا تقترب أكثر!" },
+        { "speaker": "فارس", "text": "لن أؤذيك. فقط أحتاج للمرور—" },
+        { "speaker": "لاجئ", "text": "درع أزرق. إنه درع أزرق. الجميع إهربوا! سيف الرماد هنا! لقد عاد!" },
+        { "speaker": "فارس", "text": "انتظر— ماذا تفعل—" },
+        { "speaker": "لاجئ", "text": "قاتل! أطفالي— قريتي— لقد أحرقت كل شيء! كيف تجرؤ على إظهار وجهك هنا! كيف تجرؤ!" },
+        { "speaker": "فارس", "text": "أنا... لا أتذكر. أقسم أنني لا أتذكر أي شيء من هذا." },
+        { "speaker": "لاجئ", "text": "...إذن أنت إما كاذب، أو ملعون. في كلتا الحالتين، أنت محكوم عليك." }
+      ]
+    },
+    "stage2_exit": {
+      "en": [
+        { "speaker": "MEMORY", "text": "[ Another fragment surfaces from the dark — ]" },
+        { "speaker": "MEMORY", "text": "You are speaking to thousands. Your voice echoes off stone walls. 'The kingdoms are divided! Weak! I will forge them into one — with fire if I must!'" },
+        { "speaker": "MEMORY", "text": "The crowd cheers. But Sera stands at the back, her face pale. Afraid." },
+        { "speaker": "MEMORY", "text": "She whispers something you can't hear. But you can read her lips: 'This is wrong, Kael. This is so wrong.'" },
+        { "speaker": "MEMORY", "text": "[ You ignored her. Gods, you ignored her. ]" }
+      ],
+      "ar": [
+        { "speaker": "ذكرى", "text": "[ شظية أخرى تطفو من الظلام — ]" },
+        { "speaker": "ذكرى", "text": "أنت تتحدث إلى الآلاف. صوتك يتردد على الجدران الحجرية. 'الممالك منقسمة! ضعيفة! سأجعلها واحدة — بالنار إذا لزم الأمر!'" },
+        { "speaker": "ذكرى", "text": "يهتف الحشد. لكن سيرا تقف في الخلف، وجهها شاحب. خائفة." },
+        { "speaker": "ذكرى", "text": "تهمس بشيء لا تستطيع سماعه. لكن تستطيع قراءة شفتيها: 'هذا خطأ، كايل. هذا خطأ جداً.'" },
+        { "speaker": "ذكرى", "text": "[ تجاهلتها. يا إلهي، تجاهلتها. ]" }
+      ]
+    },
+    "elf_entry": {
+      "en": [
+        { "speaker": "Elf Guardian", "text": "STOP. Mortal. You carry the stench of ash and broken oaths. You dare enter Sylvara?" },
+        { "speaker": "Knight", "text": "I have nowhere else to go. Something— someone— told me to come here. To find truth." },
+        { "speaker": "Elf Guardian", "text": "Truth? The Hollowed One seeks truth now? You DESTROYED our sacred grove! Three hundred years of life, burned in a single night!" },
+        { "speaker": "Knight", "text": "I didn't— I don't remember—" },
+        { "speaker": "Elf Guardian", "text": "Your ignorance insults the dead. Fight your way through, if you think you deserve answers. Elder Thiren will decide what to do with you." }
+      ],
+      "ar": [
+        { "speaker": "حارس الجن", "text": "قف. أيها الفاني. تحمل رائحة الرماد والعهود المكسورة. هل تجرؤ على دخول سيلفارا؟" },
+        { "speaker": "فارس", "text": "لا مكان آخر لي. شيء ما— أحدهم— أخبرني بالمجيء هنا. لأجد الحقيقة." },
+        { "speaker": "حارس الجن", "text": "الحقيقة؟ المجوّف يبحث عن الحقيقة الآن؟ لقد دمرت روضتنا المقدسة! ثلاثمئة سنة من الحياة، أُحرقت في ليلة واحدة!" },
+        { "speaker": "فارس", "text": "أنا لم— لا أتذكر—" },
+        { "speaker": "حارس الجن", "text": "جهلك يهين الموتى. شق طريقك بالقتال، إذا كنت تعتقد أنك تستحق الإجابات. المعلم ثيرن سيقرر ماذا يفعل بك." }
+      ]
+    },
+    "elf_exit": {
+      "en": [
+        { "speaker": "Elder Thiren", "text": "So. You survived our warriors. Impressive. Deplorable, but impressive." },
+        { "speaker": "Elder Thiren", "text": "Your wife came to us, Kael Ashthorn. After you razed the grove. She was alone, wounded, and she wept for three days straight." },
+        { "speaker": "Knight", "text": "Sera... she came here?" },
+        { "speaker": "Elder Thiren", "text": "She begged us for an ancient seal — one that costs the caster their life force. Slowly. Over years." },
+        { "speaker": "Elder Thiren", "text": "She said: 'Seal his memories. Make him start over. Give him the chance to choose good again — without the poison of power clouding his mind.'" },
+        { "speaker": "Elder Thiren", "text": "We told her it would kill her. She said she knew. She said it was the only way to save both of you." },
+        { "speaker": "Knight", "text": "...Is she alive?" },
+        { "speaker": "Elder Thiren", "text": "Take this blade and armor. They were hers — she left them here for you. As for your answer... seek the peak of the Volcanic Reaches. You'll find what remains of her there." }
+      ],
+      "ar": [
+        { "speaker": "المعلم ثيرن", "text": "إذن. لقد نجوت من محاربينا. مثير للإعجاب. مثير للاشمئزاز، لكن مثير للإعجاب." },
+        { "speaker": "المعلم ثيرن", "text": "زوجتك جاءت إلينا، كايل أشثورن. بعد أن أحرقت الروضة. كانت وحيدة، مجروحة، وبكت لثلاثة أيام متواصلة." },
+        { "speaker": "فارس", "text": "سيرا... جاءت إلى هنا؟" },
+        { "speaker": "المعلم ثيرن", "text": "توسلت إلينا للحصول على ختم قديم — ذلك الذي يكلف مُلقيه قوته الحيوية. ببطء. على مر السنين." },
+        { "speaker": "المعلم ثيرن", "text": "قالت: 'أختموا ذكرياته. اجعلوه يبدأ من جديد. أعطوه فرصة ليختار الخير مرة أخرى — بدون سُمّ السلطة يُعكّر تفكيره.'" },
+        { "speaker": "المعلم ثيرن", "text": "أخبرناها أن ذلك سيقتلها. قالت أنها تعلم. قالت إنه الطريقة الوحيدة لإنقاذكما معاً." },
+        { "speaker": "فارس", "text": "...هل هي على قيد الحياة؟" },
+        { "speaker": "المعلم ثيرن", "text": "خذ هذا السيف والدرع. كانا لها — تركتهما هنا من أجلك. أما إجابتك... ابحث عن قمة أراضي البراكين. ستجد ما تبقى منها هناك." }
+      ]
+    },
+    "stage4_entry": {
+      "en": [
+        { "speaker": "Wraith", "text": "You... return to witness your work? These ruins were a great city once. Your army's siege lasted forty days." },
+        { "speaker": "Knight", "text": "I destroyed a city?" },
+        { "speaker": "Wraith", "text": "When its king refused your 'unity.' You burned the granaries first, so they'd starve. Then the walls. Then... everything else." },
+        { "speaker": "Wraith", "text": "We are those who couldn't leave. We died here. We haunt what you left behind. Tell me, Ashen Blade — do you feel anything? Anything at all?" }
+      ],
+      "ar": [
+        { "speaker": "شبح", "text": "أنت... تعود لتشهد على عملك؟ كانت هذه الأطلال مدينة عظيمة يوماً ما. استمر حصار جيشك أربعين يوماً." },
+        { "speaker": "فارس", "text": "دمرت مدينة؟" },
+        { "speaker": "شبح", "text": "عندما رفض ملكها 'وحدتك'. أحرقت المخازن أولاً، حتى يتضوروا جوعاً. ثم الأسوار. ثم... كل شيء آخر." },
+        { "speaker": "شبح", "text": "نحن من لم نستطع المغادرة. مُتنا هنا. نسكن ما تركته وراءك. أخبرني، سيف الرماد — هل تشعر بأي شيء؟ بأي شيء على الإطلاق؟" }
+      ]
+    },
+    "stage4_exit": {
+      "en": [
+        { "speaker": "LETTER", "text": "[ You find a weathered letter in a ruined tower. Sera's handwriting. ]" },
+        { "speaker": "Sera's Letter", "text": "My love. If you're reading this, the seal worked. You don't remember. Good." },
+        { "speaker": "Sera's Letter", "text": "I need you to understand something: what you did was born from love. Real, genuine love for this world. You wanted to end the wars. You couldn't bear watching people suffer." },
+        { "speaker": "Sera's Letter", "text": "But love without humility becomes something else entirely. You stopped listening. You stopped seeing us as people and started seeing us as a problem to fix." },
+        { "speaker": "Sera's Letter", "text": "I failed you too. I should have screamed louder. Sooner. I am sorry for that." },
+        { "speaker": "Sera's Letter", "text": "Find Aldric. He'll know what to do. He always knew what to do. Tell him... tell him I said the birds are singing again in Millhaven. He'll understand." },
+        { "speaker": "Sera's Letter", "text": "I love you, Kael. That's exactly why I'm doing this. — Sera" }
+      ],
+      "ar": [
+        { "speaker": "رسالة", "text": "[ تجد رسالة بالية في برج مدمر. خط سيرا. ]" },
+        { "speaker": "رسالة سيرا", "text": "حبيبي. إذا كنت تقرأ هذا، فإن الختم نجح. أنت لا تتذكر. جيد." },
+        { "speaker": "رسالة سيرا", "text": "أحتاج منك أن تفهم شيئاً: ما فعلته وُلد من الحب. حب حقيقي وصادق لهذا العالم. أردت إنهاء الحروب. لم تتحمل مشاهدة الناس يعانون." },
+        { "speaker": "رسالة سيرا", "text": "لكن الحب بلا تواضع يصبح شيئاً آخر تماماً. توقفت عن الاستماع. توقفت عن رؤيتنا كبشر وبدأت ترانا كمشكلة يجب حلها." },
+        { "speaker": "رسالة سيرا", "text": "أخفقت معك أنا أيضاً. كان يجب أن أصرخ بصوت أعلى. في وقت أبكر. أنا آسفة على ذلك." },
+        { "speaker": "رسالة سيرا", "text": "ابحث عن ألدريك. سيعرف ماذا يفعل. لطالما عرف ماذا يفعل. أخبره... أخبره أنني قلت إن الطيور تغني مرة أخرى في ميلهافن. سيفهم." },
+        { "speaker": "رسالة سيرا", "text": "أحبك، كايل. هذا بالضبط سبب فعلي لهذا. — سيرا" }
+      ]
+    },
+    "stage5_entry": {
+      "en": [
+        { "speaker": "MEMORY", "text": "[ The most devastating memory yet — ]" },
+        { "speaker": "MEMORY", "text": "You are standing in the center of a burning village. Not fighting. Watching. You ordered this." },
+        { "speaker": "MEMORY", "text": "A soldier runs to you: 'My lord — there are children in those houses—'" },
+        { "speaker": "MEMORY", "text": "Your voice, calm as winter: 'They will become new citizens of a unified kingdom. Proceed.'" },
+        { "speaker": "MEMORY", "text": "The soldier hesitates. You look at him with absolute certainty." },
+        { "speaker": "MEMORY", "text": "[ You were so sure you were right. That's what makes this unforgivable. ]" }
+      ],
+      "ar": [
+        { "speaker": "ذكرى", "text": "[ الذكرى الأكثر تدميراً حتى الآن — ]" },
+        { "speaker": "ذكرى", "text": "أنت تقف في وسط قرية محترقة. لا تقاتل. تراقب. أنت أصدرت هذا الأمر." },
+        { "speaker": "ذكرى", "text": "جندي يركض إليك: 'سيدي — هناك أطفال في تلك البيوت—'" },
+        { "speaker": "ذكرى", "text": "صوتك، هادئ كالشتاء: 'سيصبحون مواطنين جدد في مملكة موحدة. استمروا.'" },
+        { "speaker": "ذكرى", "text": "يتردد الجندي. تنظر إليه بيقين مطلق." },
+        { "speaker": "ذكرى", "text": "[ كنت متأكداً جداً أنك على حق. هذا ما يجعل ذلك لا يمكن مسامحته. ]" }
+      ]
+    },
+    "stage5_exit": {
+      "en": [
+        { "speaker": "LETTER", "text": "[ At the volcanic peak, carved into stone beside a grave marker — ]" },
+        { "speaker": "Sera's Grave", "text": "Here rests Sera Ashthorn. She chose this ending. Do not mourn. Do not kneel. Stand up and be better." },
+        { "speaker": "Knight", "text": "Sera... She's gone. She's really gone. Because of me." },
+        { "speaker": "Knight", "text": "No. Because of what I chose. What I became. Not because of me — because of who I allowed myself to turn into." },
+        { "speaker": "Knight", "text": "Aldric. I have to find Aldric. It ends in the Dark Sanctum. One way or another — it ends." }
+      ],
+      "ar": [
+        { "speaker": "رسالة", "text": "[ عند قمة البركان، منقوش على الحجر بجانب شاهد قبر — ]" },
+        { "speaker": "قبر سيرا", "text": "هنا ترقد سيرا أشثورن. اختارت هذه النهاية. لا تحزن. لا تركع. انهض وكن أفضل." },
+        { "speaker": "فارس", "text": "سيرا... لقد رحلت. لقد رحلت فعلاً. بسببي." },
+        { "speaker": "فارس", "text": "لا. بسبب ما اخترت. ما أصبحت. ليس بسببي — بسبب من سمحت لنفسي بالتحول إليه." },
+        { "speaker": "فارس", "text": "ألدريك. يجب أن أجد ألدريك. ينتهي الأمر في المعبد المظلم. بطريقة أو بأخرى — ينتهي." }
+      ]
+    },
+    "final_entry": {
+      "en": [
+        { "speaker": "Aldric", "text": "I knew you'd come. I've been waiting three years, Kael. Three long years holding this barrier, keeping the darkness you seeded here from spreading." },
+        { "speaker": "Knight", "text": "Aldric. My brother. I remember you now. I remember everything." },
+        { "speaker": "Aldric", "text": "Then you know what I have to do. The seal is breaking as your power returns. If you leave this sanctum, it all begins again. The memory returns. The certainty. The hunger for a perfect world." },
+        { "speaker": "Knight", "text": "I won't let it. I'm different now—" },
+        { "speaker": "Aldric", "text": "You said that before. Before Millhaven. Before the Ashwood. Before Sera—" },
+        { "speaker": "Knight", "text": "Don't." },
+        { "speaker": "Aldric", "text": "I loved her too, you know. We all did. And I watched you drain the light from her eyes over three years while you built your perfect empire." },
+        { "speaker": "Aldric", "text": "I'm not your enemy, Kael. I never was. I am the only friend you have left. And a true friend tells you: you need to stop. Not fight. Not win. Stop." },
+        { "speaker": "Knight", "text": "...Then why draw your blade?" },
+        { "speaker": "Aldric", "text": "Because I know you. You won't stop unless someone makes you. So come. Fight me. And when I beat you— and I will — maybe then you'll finally listen." }
+      ],
+      "ar": [
+        { "speaker": "ألدريك", "text": "علمت أنك ستأتي. انتظرت ثلاث سنوات، كايل. ثلاث سنوات طويلة أحمل فيها هذا الحاجز، أمنع الظلام الذي زرعته هنا من الانتشار." },
+        { "speaker": "فارس", "text": "ألدريك. أخي. أتذكرك الآن. أتذكر كل شيء." },
+        { "speaker": "ألدريك", "text": "إذن تعرف ما يجب علي فعله. الختم ينكسر مع عودة قوتك. إذا غادرت هذا المعبد، يبدأ كل شيء من جديد. تعود الذاكرة. اليقين. الجوع نحو عالم مثالي." },
+        { "speaker": "فارس", "text": "لن أدعه يحدث. أنا مختلف الآن—" },
+        { "speaker": "ألدريك", "text": "قلت ذلك من قبل. قبل ميلهافن. قبل الغابة. قبل سيرا—" },
+        { "speaker": "فارس", "text": "لا تفعل ذلك." },
+        { "speaker": "ألدريك", "text": "أحببتها أنا أيضاً، أعلم. كنا جميعاً نحبها. وشاهدت كيف استنزفت النور من عينيها على مدى ثلاث سنوات بينما كنت تبني إمبراطوريتك المثالية." },
+        { "speaker": "ألدريك", "text": "لست عدوك، كايل. لم أكن كذلك قط. أنا الصديق الوحيد الذي تبقى لك. والصديق الحقيقي يقول لك: يجب أن تتوقف. ليس تقاتل. ليس تنتصر. تتوقف." },
+        { "speaker": "فارس", "text": "...إذن لماذا تسلّ سيفك؟" },
+        { "speaker": "ألدريك", "text": "لأنني أعرفك. لن تتوقف إلا إذا أجبرك أحد. تعال. قاتلني. وعندما أهزمك— وسأفعل — ربما ستستمع أخيراً." }
+      ]
+    },
+    "game_win": {
+      "en": [
+        { "speaker": "Aldric", "text": "...You won. Gods help us, you won." },
+        { "speaker": "Aldric", "text": "Kael. Listen to me. Carefully. You can walk out that door. You are powerful enough that no one alive could stop you." },
+        { "speaker": "Aldric", "text": "And that is precisely why you must not." },
+        { "speaker": "Knight", "text": "I know." },
+        { "speaker": "Knight", "text": "I spent three years certain I was saving the world. I burned everything in front of me and called it progress. And Sera — Sera who loved me, who knew me before the darkness — she gave her life to give me one more chance to be human." },
+        { "speaker": "Knight", "text": "I won't waste it." },
+        { "speaker": "Aldric", "text": "What will you do?" },
+        { "speaker": "Knight", "text": "I'll lay down the blade. Leave it here. Let the seal finish its work and take what's left of my power. I'll live — if I can — as something smaller. Something that can be held accountable." },
+        { "speaker": "Knight", "text": "I was never the hero of this story, Aldric. I was the catastrophe. The hero was the woman who loved me anyway and spent her last years trying to save everyone from me." },
+        { "speaker": "Aldric", "text": "She'd be proud of you, you know. Right now, in this moment." },
+        { "speaker": "Knight", "text": "I hope so. I truly hope so." },
+        { "speaker": "NARRATOR", "text": "Kael Ashthorn laid his blade on the stone floor of the Dark Sanctum." },
+        { "speaker": "NARRATOR", "text": "He walked out into a world that feared his name, into a future with no guarantees and no glory." },
+        { "speaker": "NARRATOR", "text": "He did not become a hero. He became, slowly and with great difficulty, a man." },
+        { "speaker": "NARRATOR", "text": "Sometimes, that is enough. Sometimes, that is everything." },
+        { "speaker": "NARRATOR", "text": "— END —" }
+      ],
+      "ar": [
+        { "speaker": "ألدريك", "text": "...لقد انتصرت. الله يسعدنا، لقد انتصرت." },
+        { "speaker": "ألدريك", "text": "كايل. استمع إليّ. بعناية. تستطيع المشي خارج تلك الباب. أنت قوي بما يكفي لأنه لا يوجد أحد على قيد الحياة يستطيع إيقافك." },
+        { "speaker": "ألدريك", "text": "وهذا بالضبط هو سبب عدم وجوب فعل ذلك." },
+        { "speaker": "فارس", "text": "أعلم." },
+        { "speaker": "فارس", "text": "قضيت ثلاث سنوات متيقناً أنني أنقذ العالم. أحرقت كل ما أمامي وسميته تقدماً. وسيرا — سيرا التي أحبتني، التي عرفتني قبل الظلام — أعطت حياتها لتمنحني فرصة أخرى لأكون إنساناً." },
+        { "speaker": "فارس", "text": "لن أضيعها." },
+        { "speaker": "ألدريك", "text": "ماذا ستفعل؟" },
+        { "speaker": "فارس", "text": "سأضع السيف جانباً. أتركه هنا. أدع الختم يكمل عمله ويأخذ ما تبقى من قوتي. سأعيش — إذا استطعت — كشيء أصغر. شيء يمكن محاسبته." },
+        { "speaker": "فارس", "text": "لم أكن قط بطل هذه القصة، ألدريك. كنت الكارثة. البطلة كانت المرأة التي أحبتني على أي حال وقضت سنواتها الأخيرة تحاول إنقاذ الجميع مني." },
+        { "speaker": "ألدريك", "text": "ستكون فخورة بك، أتعلم. الآن، في هذه اللحظة." },
+        { "speaker": "فارس", "text": "آمل ذلك. أتمنى ذلك بصدق." },
+        { "speaker": "راوٍ", "text": "وضع كايل أشثورن سيفه على أرضية المعبد المظلم الحجرية." },
+        { "speaker": "راوٍ", "text": "مشى خارجاً إلى عالم يخشى اسمه، نحو مستقبل بلا ضمانات ولا مجد." },
+        { "speaker": "راوٍ", "text": "لم يصبح بطلاً. أصبح، ببطء وبصعوبة بالغة، إنساناً." },
+        { "speaker": "راوٍ", "text": "أحياناً، هذا يكفي. أحياناً، هذا هو كل شيء." },
+        { "speaker": "راوٍ", "text": "— النهاية —" }
+      ]
+    }
+  },
+
+  "en": {
+    "title": "ASHEN BLADE",
+    "subtitle": "A tale of power, ruin, and what remains",
+    "menu_story": "Story Mode",
+    "menu_arcade": "Arcade Mode",
+    "menu_settings": "Settings",
+    "menu_back": "← Back",
+    "settings_title": "SETTINGS",
+    "settings_lang": "Language",
+    "settings_volume": "Volume",
+    "settings_controls": "Controls",
+    "hud_hp": "HP",
+    "hud_stage": "Stage",
+    "hud_score": "Score",
+    "hud_wave": "Wave",
+    "dialogue_continue": "[ Click or SPACE to continue ]",
+    "game_over": "FALLEN",
+    "game_over_sub": "The Ashen Blade is shattered.",
+    "game_over_restart": "Try Again",
+    "game_over_menu": "Main Menu",
+    "win_title": "THE ASHEN BLADE RESTS",
+    "notif_fragment": "Memory Fragment recovered",
+    "notif_reward": "Elven equipment received! Power increased!",
+    "notif_exit": "Exit found — press E to advance",
+    "notif_stage": "Stage Clear",
+    "arcade_over": "WAVE ENDED",
+    "arcade_score": "Final Score",
+    "controls_hint": "WASD — Move   |   Left Click — Attack   |   E — Interact"
+  },
+
+  "ar": {
+    "title": "سيف الرماد",
+    "subtitle": "حكاية عن السلطة والدمار وما يبقى",
+    "menu_story": "وضع القصة",
+    "menu_arcade": "وضع الأركيد",
+    "menu_settings": "الإعدادات",
+    "menu_back": "رجوع ←",
+    "settings_title": "الإعدادات",
+    "settings_lang": "اللغة",
+    "settings_volume": "الصوت",
+    "settings_controls": "التحكم",
+    "hud_hp": "صحة",
+    "hud_stage": "مرحلة",
+    "hud_score": "نقاط",
+    "hud_wave": "موجة",
+    "dialogue_continue": "[ انقر أو اضغط مسافة للمتابعة ]",
+    "game_over": "سقط",
+    "game_over_sub": "سيف الرماد تحطّم.",
+    "game_over_restart": "حاول مجدداً",
+    "game_over_menu": "القائمة الرئيسية",
+    "win_title": "سيف الرماد يرتاح",
+    "notif_fragment": "تم استرداد شظية الذاكرة",
+    "notif_reward": "تجهيزات الجن مُستلمة! القوة زادت!",
+    "notif_exit": "تم العثور على المخرج — اضغط E للمتابعة",
+    "notif_stage": "اجتياز المرحلة",
+    "arcade_over": "انتهت الموجة",
+    "arcade_score": "النتيجة النهائية",
+    "controls_hint": "WASD — التحرك   |   نقر يسار — هجوم   |   E — تفاعل"
+  }
+}
